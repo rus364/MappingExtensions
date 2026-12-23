@@ -78,7 +78,7 @@ namespace MappingExtensions.HarmonyPatches
                 .MatchEndForward(
                     new CodeMatch(OpCodes.Bne_Un),
                     new CodeMatch(OpCodes.Ldarg_0))
-                .ThrowIfInvalid()
+                .ThrowIfInvalid("Beat Saber 1.47.0 instruction pattern missing")
                 .CreateLabel(out var destination)
                 .MatchStartBackwards(new CodeMatch(OpCodes.Bne_Un))
                 .InsertAndAdvance(
@@ -132,7 +132,7 @@ namespace MappingExtensions.HarmonyPatches
     {
         private static void Postfix(ref int __result, int index)
         {
-            if (BS_Utils.Plugin.LevelData.IsSet && !BS_Utils.Plugin.LevelData.GameplayCoreSceneSetupData.beatmapKey.beatmapCharacteristic.requires360Movement)
+            if (BS_Utils.Plugin.LevelData.IsSet && BS_Utils.Plugin.LevelData.GameplayCoreSceneSetupData.beatmapKey.characteristic != BeatmapCharacteristic.Degree360)
             {
                 return;
             }

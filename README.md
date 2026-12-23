@@ -1,3 +1,6 @@
+> [!NOTE]
+> **Beat Saber PC 1.47.0 compatibility** is available on the [compat/bs-1.47.0 branch](https://github.com/rus364/MappingExtensions/tree/compat/bs-1.47.0) of this fork. The plugin loaded in the PC menu. Individual map features still need testing.
+
 ##### [GitHub](https://github.com/Kylemc1413/MappingExtensions)
 ##### See Old Readme for legacy maps [HERE](README-Beatmapv2.md)
 

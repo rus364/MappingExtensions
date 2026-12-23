@@ -85,7 +85,7 @@ namespace MappingExtensions.HarmonyPatches
                     new CodeMatch(i => i.opcode == OpCodes.Callvirt && ((MethodBase)i.operand).Name == $"get_{nameof(ObstacleController.width)}"),
                     new CodeMatch(OpCodes.Conv_R4),
                     new CodeMatch())
-                .ThrowIfInvalid()
+                .ThrowIfInvalid("Beat Saber 1.47.0 instruction pattern missing")
                 .Insert(Transpilers.EmitDelegate<Func<float, float>>(obstacleWidth =>
                 {
                     if (!Plugin.active || obstacleWidth is < 1000 and > -1000)
@@ -130,7 +130,7 @@ namespace MappingExtensions.HarmonyPatches
                     break;
             }
 
-            obstacleHeight *= StaticBeatmapObjectSpawnMovementData.layerHeight;
+            obstacleHeight *= StaticBeatmapObjectSpawnMovementData.kNoteLinesDistance;
 
             obstacleSpawnData = new ObstacleSpawnData(obstacleSpawnData.moveOffset, obstacleSpawnData.obstacleWidth, obstacleHeight);
         }
